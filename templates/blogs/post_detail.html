@@ -1,0 +1,16 @@
+{% extends "blogs/base.html" %}
+{% block title %}{{ post.title }}{% endblock %}
+{% block content %}
+<article class="card">
+  <h1>{{ post.title }}</h1>
+  <div class="muted" style="margin-bottom:24px;">{{ post.date_added|date:"Y-m-d H:i" }} &middot; by {{ post.owner.username }}</div>
+  <div style="white-space:pre-line;">{{ post.text }}</div>
+  <div style="margin-top:28px; padding-top:18px; border-top:1px solid var(--line); display:flex; align-items:center; gap:12px;">
+    <a class="btn btn-light btn-sm" href="{% url 'blogs:home' %}">&larr; All posts</a>
+    {% if user.is_authenticated %}
+      <a class="btn btn-sm" href="{% url 'blogs:edit_post' post.pk %}">Edit post</a>
+      <span class="muted">Only {{ post.owner.username }} can save changes to this post.</span>
+    {% endif %}
+  </div>
+</article>
+{% endblock %}

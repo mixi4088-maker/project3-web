@@ -1,0 +1,14 @@
+{% extends "blogs/base.html" %}
+{% block title %}New post{% endblock %}
+{% block content %}
+<section class="card" style="max-width:760px; margin:auto;">
+  <h1>New post</h1>
+  <p class="muted">Signed in as {{ user.username }} — you will be set as the owner of this post.</p>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button class="btn" type="submit">Publish post</button>
+    <a class="btn btn-light" href="{% url 'blogs:home' %}">Cancel</a>
+  </form>
+</section>
+{% endblock %}

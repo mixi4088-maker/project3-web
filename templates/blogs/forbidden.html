@@ -1,0 +1,17 @@
+{% extends "blogs/base.html" %}
+{% block title %}403 — Edit refused{% endblock %}
+{% block content %}
+<div class="banner-danger">
+  <h1 style="color:var(--danger); font-size:24px;">403 Forbidden — Edit refused</h1>
+  <p style="margin-bottom:0;">You are signed in as <strong>{{ user.username }}</strong>, but this post belongs to <strong>{{ post.owner.username }}</strong>.
+  The edit view checks the signed-in user against the post owner before processing the form, so no change was saved.</p>
+</div>
+<section class="card">
+  <h2>{{ post.title }}</h2>
+  <p class="muted">{{ post.date_added|date:"Y-m-d H:i" }} &middot; by {{ post.owner.username }}</p>
+  <div style="white-space:pre-line;">{{ post.text }}</div>
+  <div style="margin-top:24px;">
+    <a class="btn btn-light" href="{% url 'blogs:home' %}">Back to public homepage</a>
+  </div>
+</section>
+{% endblock %}

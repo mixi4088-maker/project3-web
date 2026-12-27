@@ -1,0 +1,14 @@
+{% extends "blogs/base.html" %}
+{% block title %}Edit post: {{ post.title }}{% endblock %}
+{% block content %}
+<section class="card" style="max-width:760px; margin:auto;">
+  <h1>Edit post</h1>
+  <p class="muted">Original: {{ post.title }} &middot; Owner: {{ post.owner.username }} &middot; {{ post.date_added|date:"Y-m-d H:i" }}</p>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button class="btn" type="submit">Save changes</button>
+    <a class="btn btn-light" href="{% url 'blogs:post_detail' post.pk %}">Cancel</a>
+  </form>
+</section>
+{% endblock %}
